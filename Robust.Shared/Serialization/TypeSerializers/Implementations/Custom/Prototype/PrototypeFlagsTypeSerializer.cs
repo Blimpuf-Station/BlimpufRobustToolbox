@@ -18,8 +18,7 @@ namespace Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Pro
     public sealed class PrototypeFlagsTypeSerializer<T> :
         ITypeSerializer<PrototypeFlags<T>, SequenceDataNode>,
         ITypeSerializer<PrototypeFlags<T>, ValueDataNode>,
-        ITypeCopyCreator<PrototypeFlags<T>>,
-        ITypeCopier<PrototypeFlags<T>>
+        ITypeCopyCreator<PrototypeFlags<T>>
         where T : class, IPrototype
     {
         public ValidationNode Validate(ISerializationManager serializationManager, SequenceDataNode node,
@@ -94,15 +93,6 @@ namespace Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Pro
             IDependencyCollection dependencies, SerializationHookContext hookCtx, ISerializationContext? context = null)
         {
             return new PrototypeFlags<T>(source);
-        }
-
-        public void CopyTo(ISerializationManager serializationManager, PrototypeFlags<T> source, ref PrototypeFlags<T> target,
-            IDependencyCollection dependencies,
-            SerializationHookContext hookCtx,
-            ISerializationContext? context = null)
-        {
-            target.Clear();
-            target.UnionWith(source);
         }
     }
 }
